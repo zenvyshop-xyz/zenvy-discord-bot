@@ -6,6 +6,7 @@ const config = require('./config')
 const { state, save } = require('./state')
 const { embed, safeSend } = require('./util')
 const products = require('./products')
+const { panelButtons } = require('./tickets')
 
 const READ_ONLY = { allow: [P.ViewChannel, P.ReadMessageHistory], deny: [P.SendMessages, P.AddReactions, P.CreatePublicThreads] }
 
@@ -84,10 +85,16 @@ async function postPanels(guild) {
     await safeSend(panel, {
       embeds: [
         embed()
-          .setTitle('🎫 แจ้งปัญหา / เคลมสินค้า')
-          .setDescription('พบปัญหาการใช้งาน สินค้าใช้ไม่ได้ หรือต้องการเคลม?\nกดปุ่มด้านล่าง ระบบจะสร้างห้องส่วนตัวให้คุยกับทีมงาน\n\n⚠️ **ห้ามส่งรหัสผ่านบัญชีของคุณ** ทีมงานไม่เคยขอรหัสผ่าน'),
+          .setTitle('🎫 ศูนย์ช่วยเหลือ ZenvyShop')
+          .setDescription(
+            'เลือกปุ่มให้ตรงกับเรื่องของคุณ ระบบจะสร้างห้องส่วนตัวให้คุยกับทีมงาน\n\n' +
+              '🛠️ **แจ้งปัญหา** — ใช้งานเว็บ/ระบบไม่ได้ ติดขัดอื่น ๆ\n' +
+              '🛡️ **เคลมสินค้า** — สินค้าที่ซื้อใช้ไม่ได้ (ต้องมีเลขคำสั่งซื้อ)\n' +
+              '📦 **ติดตามออเดอร์** — ชำระแล้วยังไม่ได้รับของ/ถามสถานะ (ต้องมีเลขคำสั่งซื้อ)\n\n' +
+              '⚠️ **ห้ามส่งรหัสผ่านบัญชีของคุณ** ทีมงานไม่เคยขอรหัสผ่าน',
+          ),
       ],
-      components: [new ActionRowBuilder().addComponents(new ButtonBuilder().setCustomId('ticket:open').setLabel('เปิด Ticket').setEmoji('🎫').setStyle(ButtonStyle.Primary))],
+      components: [panelButtons()],
     })
   }
 }
