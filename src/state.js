@@ -3,7 +3,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 
 const FILE = path.join(__dirname, '..', 'data', 'state.json')
-const DEFAULT = { staffRoleId: null, channels: {}, catalogMessages: [], snapshot: null, ticketCounter: 0 }
+const DEFAULT = { staffRoleId: null, channels: {}, catalogMessages: [], snapshot: null, ticketCounter: 0, aiPrimary: null, aiRules: '', knowledge: [], knowledgeId: 0 }
 
 let state = { ...DEFAULT }
 try {
