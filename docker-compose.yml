@@ -1,0 +1,9 @@
+services:
+  bot:
+    build: .
+    container_name: zenvy_discord_bot
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+      - ./content:/app/content
+    restart: unless-stopped
