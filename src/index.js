@@ -1,4 +1,5 @@
-const { Client, GatewayIntentBits: I, Partials, REST, Routes, MessageFlags, ActivityType } = require('discord.js')
+require('dotenv').config()
+const { Client, Events, GatewayIntentBits: I, Partials, REST, Routes, MessageFlags, ActivityType } = require('discord.js')
 const config = require('./config')
 const commands = require('./commands')
 const tickets = require('./tickets')
@@ -11,7 +12,7 @@ const client = new Client({
   partials: [Partials.Message, Partials.Channel],
 })
 
-client.once('clientReady', async () => {
+client.once(Events.ClientReady, async () => {
   console.log(`พร้อมใช้งาน: ${client.user.tag}`)
   client.user.setActivity('ZenvyShop · /setup', { type: ActivityType.Watching })
   try {
