@@ -2,6 +2,7 @@
 const { AuditLogEvent } = require('discord.js')
 const { embed, ch, safeSend } = require('./util')
 const { state } = require('./state')
+const config = require('./config')
 
 const clip = (s, n = 1000) => (s && s.length > n ? s.slice(0, n) + '…' : s || '(ไม่มีข้อความ)')
 const inTicket = (msg) => msg.channel?.parentId && msg.channel.parentId === state.channels.ticketCategory
@@ -19,10 +20,19 @@ function register(client) {
       )
       .setFooter({ text: `ID ${m.id}` })
     await safeSend(ch(m.guild, 'alerts'), { embeds: [e] })
-    await safeSend(ch(m.guild, 'welcome'), {
-      content: `ยินดีต้อนรับ ${m} 🎉 อ่านวิธีสั่งซื้อที่ <#${state.channels.howto}> ถามบอทได้ที่ <#${state.channels.chat}> มีปัญหาเปิด ticket ที่ <#${state.channels.ticketPanel}>`,
-      allowedMentions: { users: [m.id] },
-    })
+    const link = (key, fallback) => (state.channels[key] ? `<#${state.channels[key]}>` : fallback)
+    const welcome = embed()
+      .setTitle('🎉 ยินดีต้อนรับสู่ ZenvyShop')
+      .setDescription(`สวัสดี ${m}! ยินดีที่ได้ต้อนรับสู่ **ZenvyShop** ร้านแอปพรีเมียมราคาถูก ได้บัญชีทันทีหลังชำระเงิน\nคุณคือสมาชิกคนที่ **${m.guild.memberCount}** 💛`)
+      .setThumbnail(`${config.siteUrl}/logo-512.png`)
+      .addFields(
+        { name: '📖 วิธีสั่งซื้อ', value: link('howto', 'ห้องวิธีสั่งซื้อ'), inline: true },
+        { name: '🛒 สินค้าและราคา', value: link('catalog', 'ห้องสินค้า'), inline: true },
+        { name: '💬 ถามบอท', value: link('chat', 'ห้องถามบอท'), inline: true },
+        { name: '🎫 มีปัญหา / เคลม', value: `เปิด ticket ที่ ${link('ticketPanel', 'ห้องแจ้งปัญหา')}`, inline: true },
+        { name: '🌐 เว็บไซต์', value: config.siteUrl, inline: true },
+      )
+    await safeSend(ch(m.guild, 'welcome'), { content: `${m}`, embeds: [welcome], allowedMentions: { users: [m.id] } })
   })
 
   client.on('guildMemberRemove', (m) =>
